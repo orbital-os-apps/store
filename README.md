@@ -1,9 +1,9 @@
-# Orbital OS Store catalogue
+# Orbital Store catalogue
 
-The Orbital OS Store displays these curated third-party applications and
+The Orbital Store displays these curated third-party applications and
 hosts none of their files: they are the packages of Arch Linux (core, extra, multilib), built and
 kept up to date by Arch and downloaded from Arch's mirrors. This repository says **which** of them
-the store shows, in which category, what the home page features, and adds Orbital OS's own short notes.
+the store shows, in which category, what the home page features, and adds Orbital's own short notes.
 
 A workflow turns it into one file, `catalog.json` (about 90 KB), plus the icons, published as the
 [`catalog` release](https://github.com/dot-linux-apps/store/releases/tag/catalog). The store downloads
@@ -30,7 +30,7 @@ package = "neovim"        # the pacman package
 category = "develop"      # an id from categories.toml
 name = { en = "Neovim" }  # optional: replaces AppStream's name
 summary = { id = "..." }  # optional: adds or replaces a text; English may come from AppStream
-note = { en = "...", id = "..." }   # optional: Orbital OS's note
+note = { en = "...", id = "..." }   # optional: Orbital's note
 ```
 
 | Key | | |
@@ -39,7 +39,7 @@ note = { en = "...", id = "..." }   # optional: Orbital OS's note
 | `category` | required | One of `categories.toml` |
 | `component` | when the package has several applications | The AppStream id to show (for example `libreoffice-startcenter.desktop`) |
 | `name`, `summary` | optional; required without AppStream data | `{ en = "...", id = "..." }`, replaces AppStream's text |
-| `note` | optional | Orbital OS's own short note, shown on the application page |
+| `note` | optional | Orbital's own short note, shown on the application page |
 | `proprietary` | when the licence is not a known free licence | `true` shows the *Proprietary* label |
 
 The rest comes from Arch's AppStream data (`archlinux-appstream-data`): the name and summary in
@@ -52,9 +52,9 @@ pacman database, so they are never stale. The folder name is the application's i
 
 1. The package must be in Arch's core, extra or multilib. The AUR is not used: its packages are
    built on the user's machine and nobody reviews them. An important application missing from Arch
-   is packaged by Orbital OS in the `nightly` repository of `dot-linux/arch` first.
+   is packaged by Orbital in the `nightly` repository of `dot-linux/arch` first.
 2. Add `apps/<id>/app.toml` and run the check (below).
-3. Try it on Orbital OS: it installs, opens, its file dialogs work, its icon shows in the launcher and the
+3. Try it on Orbital: it installs, opens, its file dialogs work, its icon shows in the launcher and the
    Dock. Say what you tried in the pull request.
 
 ## Checking and building
