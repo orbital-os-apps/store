@@ -33,7 +33,7 @@ import tarfile
 import tomllib
 import xml.etree.ElementTree as ET
 
-# Arch's repositories, then Orbital's own repository of developers' packages (orbitalos-apps/packages),
+# Arch's repositories, then Orbital's own repository of developers' packages (orbital-os-apps/packages),
 # whose AppStream collection has the same layout (xml/orbital-apps.xml.gz, icons/orbital-apps/...).
 REPOS = ("core", "extra", "multilib", "orbital-apps")
 LANGS = ("en", "id")

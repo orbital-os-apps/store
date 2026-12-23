@@ -6,7 +6,7 @@ kept up to date by Arch and downloaded from Arch's mirrors. This repository says
 the store shows, in which category, what the home page features, and adds Orbital's own short notes.
 
 A workflow turns it into one file, `catalog.json` (about 90 KB), plus the icons, published as the
-[`catalog` release](https://github.com/orbitalos-apps/store/releases/tag/catalog). The store downloads
+[`catalog` release](https://github.com/orbital-os-apps/store/releases/tag/catalog). The store downloads
 that file; installing and updating go through `orbital-update`, like the rest of the system.
 
 ## Layout
@@ -35,7 +35,7 @@ note = { en = "...", id = "..." }   # optional: Orbital's note
 
 | Key | | |
 |---|---|---|
-| `package` | required | The package in core, extra, multilib or orbital-apps ([orbitalos-apps/packages](https://github.com/orbitalos-apps/packages): developers' own signed packages, such as the Craft Apps) |
+| `package` | required | The package in core, extra, multilib or orbital-apps ([orbital-os-apps/packages](https://github.com/orbital-os-apps/packages): developers' own signed packages, such as the Craft Apps) |
 | `category` | required | One of `categories.toml` |
 | `component` | when the package has several applications | The AppStream id to show (for example `libreoffice-startcenter.desktop`) |
 | `name`, `summary` | optional; required without AppStream data | `{ en = "...", id = "..." }`, replaces AppStream's text |
