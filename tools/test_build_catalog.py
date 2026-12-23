@@ -62,8 +62,8 @@ MULTILIB_XML = """<?xml version="1.0" encoding="utf-8"?>
 </components>
 """
 
-DOT_APPS_XML = """<?xml version="1.0" encoding="utf-8"?>
-<components version="1.0" origin="dot-apps">
+ORBITAL_APPS_XML = """<?xml version="1.0" encoding="utf-8"?>
+<components version="1.0" origin="orbital-apps">
 <component type="desktop-application">
   <id>ai.example.sheet</id><pkgname>ai.example.sheet</pkgname><name>Sheet</name><summary>Count things</summary>
   <project_license>MIT OR Apache-2.0</project_license>
@@ -81,7 +81,7 @@ PACKAGES = {
               ("office", "26.8-1", "MPL-2.0", "https://office.example.org", "Office suite"),
               ("chat", "1.0-1", "LicenseRef-custom", "https://chat.example.org", "Chat")],
     "multilib": [("games", "1.0-1", "LicenseRef-games", "https://games.example.org", "Game store")],
-    "dot-apps": [("ai.example.sheet", "0.20.0-1", "MIT OR Apache-2.0", "https://sheet.example.org", "Sheets")],
+    "orbital-apps": [("ai.example.sheet", "0.20.0-1", "MIT OR Apache-2.0", "https://sheet.example.org", "Sheets")],
 }
 
 
@@ -105,11 +105,11 @@ class Catalog(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         t = self.tmp.name
         self.root, self.appstream, self.sync, self.out = (os.path.join(t, d) for d in ("repo", "appstream", "sync", "out"))
-        for repo, xml in (("core", CORE_XML), ("extra", EXTRA_XML), ("multilib", MULTILIB_XML), ("dot-apps", DOT_APPS_XML)):
+        for repo, xml in (("core", CORE_XML), ("extra", EXTRA_XML), ("multilib", MULTILIB_XML), ("orbital-apps", ORBITAL_APPS_XML)):
             write(os.path.join(self.appstream, "xml", f"{repo}.xml.gz"), gzip.compress(xml.encode()), "wb")
         write(os.path.join(self.appstream, "icons", "archlinux-arch-extra", "128x128", "paint_paint.jxl"), b"jxl128", "wb")
         write(os.path.join(self.appstream, "icons", "archlinux-arch-extra", "64x64", "paint_paint.jxl"), b"jxl64", "wb")
-        write(os.path.join(self.appstream, "icons", "dot-apps", "128x128", "ai.example.sheet.png"), b"png128", "wb")
+        write(os.path.join(self.appstream, "icons", "orbital-apps", "128x128", "ai.example.sheet.png"), b"png128", "wb")
         os.makedirs(self.sync)
         for repo, packages in PACKAGES.items():
             make_db(os.path.join(self.sync, f"{repo}.db"), packages)
@@ -220,7 +220,7 @@ class Catalog(unittest.TestCase):
         self.home('[[row]]\ntitle = { en = "Picks" }\napps = ["paint", "missing"]\n')
         problems = self.build()
         text = "\n".join(problems)
-        for expected in ("`ghost` is not in core, extra, multilib, dot-apps", "already in apps/", "unknown category `nowhere`",
+        for expected in ("`ghost` is not in core, extra, multilib, orbital-apps", "already in apps/", "unknown category `nowhere`",
                          "unknown keys: colour", "unknown apps: missing"):
             self.assertIn(expected, text)
         self.assertFalse(os.path.exists(os.path.join(self.out, "catalog.json")))
@@ -230,16 +230,16 @@ class Catalog(unittest.TestCase):
         self.assertIn("folder name", "\n".join(self.build()))
 
     def test_missing_repository_is_reported(self):
-        for repo in ("multilib", "dot-apps"):
+        for repo in ("multilib", "orbital-apps"):
             os.remove(os.path.join(self.sync, f"{repo}.db"))
         text = "\n".join(self.build())
         self.assertIn("multilib.db: missing (enable the repository", text)
-        self.assertIn("dot-apps.db: missing (enable the repository", text)
+        self.assertIn("orbital-apps.db: missing (enable the repository", text)
 
     def test_a_dot_apps_application_keeps_its_png_icon(self):
         self.app("sheet", 'package = "ai.example.sheet"\ncategory = "create"\nsummary = { id = "Menghitung" }\n')
         sheet = {a["id"]: a for a in self.catalog()["apps"]}["sheet"]
-        self.assertEqual((sheet["repo"], sheet["icon"]), ("dot-apps", "icon-sheet.png"))
+        self.assertEqual((sheet["repo"], sheet["icon"]), ("orbital-apps", "icon-sheet.png"))
         self.assertEqual(sheet["summary"], {"en": "Count things", "id": "Menghitung"})
         self.assertFalse(sheet["proprietary"])
         self.assertEqual([s["url"] for s in sheet["screenshots"]], ["https://sheet.example.org/shot.png"])

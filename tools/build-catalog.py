@@ -5,9 +5,9 @@
 
 --appstream  the AppStream data of Arch (`archlinux-appstream-data`: /usr/share/swcatalog),
              with xml/<repo>.xml.gz and icons/<origin>/<size>/<file>.jxl, plus the
-             collection of dot-apps (dot-apps-appstream.tar.gz, PNG icons) unpacked into it
+             collection of orbital-apps (orbital-apps-appstream.tar.gz, PNG icons) unpacked into it
 --sync       pacman's sync databases (/var/lib/pacman/sync: core.db, extra.db, multilib.db,
-             dot-apps.db)
+             orbital-apps.db)
 --out        where catalog.json and the icons (icon-<app>.png) are written
 --no-convert keep the icons as JPEG XL (icon-<app>.jxl) instead of running `djxl` (tests)
 
@@ -34,8 +34,8 @@ import tomllib
 import xml.etree.ElementTree as ET
 
 # Arch's repositories, then Orbital's own repository of developers' packages (dot-linux-apps/packages),
-# whose AppStream collection has the same layout (xml/dot-apps.xml.gz, icons/dot-apps/...).
-REPOS = ("core", "extra", "multilib", "dot-apps")
+# whose AppStream collection has the same layout (xml/orbital-apps.xml.gz, icons/orbital-apps/...).
+REPOS = ("core", "extra", "multilib", "orbital-apps")
 LANGS = ("en", "id")
 APP_KEYS = {"package", "category", "component", "proprietary", "name", "summary", "note"}
 TEXT_KEYS = {"name", "summary", "note"}
