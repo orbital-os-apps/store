@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Dot Store catalogue from this repository and Arch's own data.
+"""Builds the Orbital OS Store catalogue from this repository and Arch's own data.
 
     tools/build-catalog.py --appstream DIR --sync DIR --out DIR [--no-convert]
 
@@ -33,7 +33,7 @@ import tarfile
 import tomllib
 import xml.etree.ElementTree as ET
 
-# Arch's repositories, then Dot's own repository of developers' packages (dot-linux-apps/packages),
+# Arch's repositories, then Orbital OS's own repository of developers' packages (dot-linux-apps/packages),
 # whose AppStream collection has the same layout (xml/dot-apps.xml.gz, icons/dot-apps/...).
 REPOS = ("core", "extra", "multilib", "dot-apps")
 LANGS = ("en", "id")
